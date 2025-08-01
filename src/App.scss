@@ -1,0 +1,54 @@
+.navbar {
+  background: #000;
+  padding: 10px 40px;
+
+  ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    color: #fff;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.3s;
+    &:hover {
+      color: #aaa;
+    }
+  }
+}
+
+/* ✅ 832px 이하 → 모바일 스타일 */
+@media (max-width: 832px) {
+  .navbar {
+    padding: 10px 20px;
+
+    ul {
+      flex-direction: column;   /* 세로 메뉴 */
+      gap: 10px;
+      align-items: flex-start;  /* 왼쪽 정렬 */
+    }
+
+    a {
+      font-size: 18px;
+    }
+  }
+}
+
+
+
+/* ✅ Header.jsx (데스크탑용) */
+.header { display: flex; }
+@media (max-width: 832px) {
+  .header { display: none; }   /* 모바일에서 숨김 */
+}
+
+/* ✅ MobileHeader.jsx (모바일용) */
+.mobile-header { display: flex; }
+@media (min-width: 833px) {
+  .mobile-header { display: none; }  /* 데스크탑에서 숨김 */
+}

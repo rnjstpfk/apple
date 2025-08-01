@@ -1,0 +1,44 @@
+.header {
+  background: #fff;
+  border-bottom: 1px solid #e5e5e5;
+  height: 44px;                /* ✅ Apple과 비슷한 높이 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 1000;
+
+  /* ✅ Apple 로고 왼쪽 */
+  .header-left {
+    position: absolute;
+    left: 20px;
+    a {
+      color: #000;
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  /* ✅ 메뉴 중앙 */
+  .header-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* ✅ 검색/장바구니 오른쪽 */
+  .header-right {
+    position: absolute;
+    right: 20px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+
+    .icon {
+      color: #000;
+      cursor: pointer;
+      transition: color 0.3s;
+      &:hover { color: #0071e3; }
+    }
+  }
+}

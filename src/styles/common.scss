@@ -1,0 +1,35 @@
+// 공통 색상, 폰트 등 변수
+$main-color: #000;
+$sub-color: #666;
+$bg-color: #f9f9f9;
+
+// 기준 사이즈 변수
+$breakpoint: 832px;
+
+// 반응형 미디어쿼리 Mixin
+@mixin mobile {
+  @media (max-width: #{$breakpoint}) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: #{$breakpoint + 1}) {
+    @content;
+  }
+}
+
+// 예시: 글로벌 레이아웃 정의
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background-color: $bg-color;
+  color: $main-color;
+
+  @include mobile {
+    font-size: 14px;
+  }
+
+  @include desktop {
+    font-size: 16px;
+  }
+}

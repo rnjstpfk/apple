@@ -1,25 +1,31 @@
-import logo from './logo.svg';
-import './App.css';
+import Header from "./components/Header";
+import MobileHeader from "./components/MobileHeader";
+import { Routes, Route } from "react-router-dom";
+import Store from "./pages/Store";
+import Home from "./pages/Home";
+import Mac from "./pages/Mac";
+import Ipad from "./pages/Ipad";
+import Iphone from "./pages/Iphone";
+import Support from "./pages/Support";
 
-function App() {
+const App = () => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <Header />  {/* ✅ Navbar 대신 Header를 렌더링 */}
+      <MobileHeader />  {/* ✅ 모바일에서만 보임 */}
+      <div className="page-content">
+        <Routes>
+          <Route path="/" element={<Store />} />
+          <Route path="/store" element={<Store />} />
+          <Route path="/home" element={<Home />} />
+          <Route path="/mac" element={<Mac />} />
+          <Route path="/ipad" element={<Ipad />} />
+          <Route path="/iphone" element={<Iphone />} />
+          <Route path="/support" element={<Support />} />
+        </Routes>
+      </div>
+    </>
   );
-}
+};
 
 export default App;
